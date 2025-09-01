@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+
+<!-- 机器人本体描述 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="movebot">
+    
+    <!-- 引入主体文件 -->
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/base.urdf.xacro"/>
+    
+    <!-- 引入传感器 -->
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/sensor/imu.urdf.xacro"/>
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/sensor/camera.urdf.xacro"/>
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/sensor/laser.urdf.xacro"/>
+
+    <!-- 引入执行器轮子 -->
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/actuator/wheel.urdf.xacro"/>
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/actuator/caster.urdf.xacro"/>
+
+    <!-- 引入插件 -->
+    <!-- <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/plugins/gazebo_control_plugin.xacro"/> -->
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/plugins/gazebo_sensor_plugin.xacro"/>
+
+    <!-- 引入ros2_control桥接插件 -->
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/movebot.ros2_control.xacro"/>
+    
+    <!-- 机器人主体 -->
+    <xacro:base_xacro length="0.12" radius="0.1"/>
+
+    <!-- 传感器 -->
+    <xacro:imu_xacro xyz="0.0 0.0 0.02"/>
+    <xacro:camera_xacro xyz="0.1 0.0 0.075"/>
+    <xacro:laser_xacro xyz="0.0 0.0 0.10"/>
+
+    <!-- 执行器 -->
+    <xacro:wheel_xacro wheel_name="left_wheel" xyz="0.0 0.1 -0.06"/>
+    <xacro:wheel_xacro wheel_name="right_wheel" xyz="0.0 -0.1 -0.06"/>
+
+    <xacro:caster_xacro caster_name="caster_front" xyz="0.08 0.0 -0.076"/>
+    <xacro:caster_xacro caster_name="caster_back" xyz="-0.08 0.0 -0.076"/>
+
+    <!-- 差速驱动 -->
+    <!-- <xacro:gazebo_control_plugin /> -->
+
+    <!-- 传感器驱动 -->
+    <xacro:gazebo_sensor_plugin />
+
+    <!-- ros2_control插件 -->
+    <xacro:movebot_ros2_control />
+
+
+</robot>

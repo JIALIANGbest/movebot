@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+
+<!-- 机器人本体描述 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="first_robot">
+
+    <!-- 使用xacro声明组件，使得组件可以方便复用 -->
+    <xacro:macro name="base_link" params="length radius">
+        <link name="base_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="white">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="1.0 1.0 1.0 0.5" />
+                </material>
+            </visual>
+        </link>
+    </xacro:macro>
+
+    <xacro:macro name="imu_link" params="imu_name xyz">
+        <!-- IMU部件 -->
+        <link name="${imu_name}_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <box size="0.02 0.02 0.02" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 0.5" />
+                </material>
+            </visual>
+        </link>
+
+        <!-- 关节描述，将一个部件与另一个部件组合 -->
+        <joint name="${imu_name}_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0" />
+            <parent link="base_link" />
+            <child link="${imu_name}_link" />
+        </joint>
+    </xacro:macro>
+
+    <!-- 实际上使用组件的代码 -->
+    <xacro:base_link length="0.3" radius="0.12"/>
+    <xacro:imu_link imu_name="imu_up" xyz="0.0 0.0 0.03"/>
+    <xacro:imu_link imu_name="imu_down" xyz="0.0 0.0 -0.03"/>
+
+
+</robot>

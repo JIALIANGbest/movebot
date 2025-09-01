@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+
+<!-- 机器人本体描述 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/common_inertial.xacro"/>
+
+    <xacro:macro name="laser_xacro" params="xyz">
+
+        <!-- laser 支撑杆 -->
+        <link name="laser_cylinder_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="0.01" length="0.1"/>
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 1" />
+                </material>
+            </visual>
+
+            <collision>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="0.01" length="0.1"/>
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 1" />
+                </material>
+            </collision>
+
+            <xacro:cylinder_inertial mass="0.03" radius="0.01" length="0.1"/>
+        </link>
+
+        <!-- laser部件 -->
+        <link name="laser_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="0.02" length="0.03"/>
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 1.0" />
+                </material>
+            </visual>
+
+            <collision>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="0.02" length="0.03"/>
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 1.0" />
+                </material>
+            </collision>
+
+            <xacro:cylinder_inertial mass="0.05" radius="0.02" length="0.03"/>
+        </link>
+
+        <!-- 将雷达固定到支撑杆上 -->
+        <joint name="laser_joint" type="fixed">
+            <origin xyz="0.0 0.0 0.05" rpy="0.0 0.0 0.0" />
+            <parent link="laser_cylinder_link" />
+            <child link="laser_link" />
+        </joint>
+
+        <!-- 将支撑杆固定到主体上 -->
+        <joint name="laser_cylinder_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0" />
+            <parent link="base_link" />
+            <child link="laser_cylinder_link" />
+        </joint>
+
+        <!-- 添加gazebo颜色标签 -->
+        <gazebo reference="laser_link">
+            <material>Gazebo/Black</material>
+        </gazebo>
+
+        <gazebo reference="laser_cylinder_link">
+            <material>Gazebo/Black</material>
+        </gazebo>
+    </xacro:macro>
+
+</robot>

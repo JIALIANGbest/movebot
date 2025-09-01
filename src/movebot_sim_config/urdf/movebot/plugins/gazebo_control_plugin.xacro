@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!-- gazebo 差速驱动插件diff-drive，用于配置机器人运动信息以驱动机器人 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="gazebo_control_plugin">
+        <gazebo>
+            <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
+                <ros>
+                    <namespace>/</namespace>
+                    <!-- diff_drive驱动订阅cmd_vel话题数据进行机器人运动控制 -->
+                    <!-- 可以运行teleop_twist_keyboard/teleop_twist_keyboard节点,通过键盘来进行运动控制 -->
+                    <!-- teleop_twist_keyboard将键盘输入发布到cmd_vel话题 -->
+                    <remapping>cmd_vel:=cmd_vel</remapping>
+
+                    <!-- diff_drive通过odom话题输出机器人位置与速度信息 -->
+                    <!-- 测试中可以使用rviz2订阅odom话题数据来关联机器人的运动状态 -->
+                    <remapping>odom:=odom</remapping>
+                </ros>
+                <update_rate>30</update_rate>
+                <!-- 轮子关节信息，用于驱动轮子 -->
+                <left_joint>left_wheel_joint</left_joint>
+                <right_joint>right_wheel_joint</right_joint>
+                <!-- kinematics -->
+                <wheel_separation>0.2</wheel_separation>
+                <wheel_diameter>0.064</wheel_diameter>
+                <!-- limits -->
+                <max_wheel_torque>20</max_wheel_torque>
+                <max_wheel_acceleration>1.0</max_wheel_acceleration>
+                <!-- output -->
+                <publish_odom>true</publish_odom>
+                <publish_odom_tf>true</publish_odom_tf>
+                <publish_wheel_tf>true</publish_wheel_tf>
+
+                <odometry_frame>odom</odometry_frame>
+                <robot_base_frame>base_footprint</robot_base_frame>
+            </plugin>
+        </gazebo>
+   </xacro:macro>
+</robot>

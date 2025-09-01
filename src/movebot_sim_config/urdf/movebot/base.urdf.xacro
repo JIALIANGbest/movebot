@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+
+<!-- 机器人本体描述 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/common_inertial.xacro"/>
+
+    <!-- 使用xacro声明组件，使得组件可以方便复用 -->
+    <xacro:macro name="base_xacro" params="length radius">
+
+        <!-- 虚拟部件，用于标识地面坐标系 -->
+        <link name="base_footprint" />
+
+        <link name="base_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="white">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="1.0 1.0 1.0 0.5" />
+                </material>
+            </visual>
+
+            <!-- 添加碰撞属性 -->
+            <collision>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <cylinder radius="${radius}" length="${length}" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="white">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="1.0 1.0 1.0 0.5" />
+                </material>
+            </collision>
+
+            <xacro:cylinder_inertial mass="1.0" radius="${radius}" length="${length}"/>
+
+        </link>
+
+        <!-- 关节描述，将一个部件与另一个部件组合 -->
+        <joint name="base_footprint_joint" type="fixed">
+            <origin xyz="0.0 0.0 ${length/2.0 + 0.032 -0.001}" rpy="0.0 0.0 0.0" />
+            <parent link="base_footprint" />
+            <child link="base_link" />
+        </joint>
+    </xacro:macro>
+
+</robot>

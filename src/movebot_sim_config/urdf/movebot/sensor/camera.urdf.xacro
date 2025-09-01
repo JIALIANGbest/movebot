@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+
+<!-- 机器人本体描述 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find movebot_sim_config)/urdf/movebot/common_inertial.xacro"/>
+
+    <xacro:macro name="camera_xacro" params="xyz">
+        <!-- camera部件 -->
+        <link name="camera_link">
+            <!-- 部件外观描述 -->
+            <visual>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <box size="0.02 0.02 0.02" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 0.5" />
+                </material>
+            </visual>
+
+            <!-- 碰撞属性 -->
+            <collision>
+                <!-- 位置描述 沿着自己几何中心的偏移量和旋转量 -->
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+                <!-- 几何描述 -->
+                <geometry>
+                    <box size="0.02 0.02 0.02" />
+                </geometry>
+
+                <!-- 材质和颜色描述 -->
+                <material name="black">
+                    <!-- 红绿蓝数值 + 透明度数值 -->
+                    <color rgba="0.0 0.0 0.0 0.5" />
+                </material>
+            </collision>
+
+            <!-- 惯性配置 -->
+            <xacro:box_inertial mass="0.10" x="0.02" y="0.02" z="0.02"/>
+
+        </link>
+
+        <!-- TODO 为什么制定一个虚拟部件，用于显示坐标系 -->
+        <link name="camera_optical_link"></link>
+        <joint name="camera_optical_joint" type="fixed">
+            <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}" />
+            <parent link="camera_link" />
+            <child link="camera_optical_link" />
+        </joint>
+
+
+        <!-- 关节描述，将一个部件与另一个部件组合 -->
+        <joint name="camera_joint" type="fixed">
+            <origin xyz="${xyz}" rpy="0.0 0.0 0.0" />
+            <parent link="base_link" />
+            <child link="camera_link" />
+        </joint>
+    </xacro:macro>
+
+</robot>

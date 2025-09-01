@@ -1,0 +1,5 @@
+<library path="movebot_custom_planner_plugin">
+	<class name="movebot_custom_planner/MovebotCustomPlanner" type="movebot_custom_planner::MovebotCustomPlanner" base_class_type="nav2_core::GlobalPlanner">
+	  <description>自定义全局路径规划器</description>
+	</class>
+</library>
